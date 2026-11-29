@@ -598,6 +598,11 @@ void VulkanRenderer::createGraphicsPipeline() {
 void VulkanRenderer::drawHud(VkCommandBuffer cmd, VkPipeline pipeline) {
     // Wywolywane po scenie, z juz zbindowanym UBO (rozdzielczosc) oraz viewportem/scissorem.
     vkCmdBindPipeline(cmd, VK_PIPELINE_BIND_POINT_GRAPHICS, pipeline);
+    if (titleScreenVisible) {
+        // Ekran tytulowy zastepuje pasek i panel ustawien: wierzcholki 12-29
+        vkCmdDraw(cmd, 18, 1, 12, 0);
+        return;
+    }
     // Wierzcholki 0-5: pasek, 6-11: panel ustawien (gdy widoczny)
     vkCmdDraw(cmd, settingsPanelVisible ? 12 : 6, 1, 0, 0);
 }

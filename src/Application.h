@@ -23,6 +23,8 @@ private:
     bool menuWasPressed = false;
     bool settingsOpen = false;
     bool tabWasPressed = false;
+    bool titleScreen = true;   // ekran tytulowy do pierwszego nacisniecia spustu (desktop: Enter)
+    bool enterWasPressed = false;
 
     // --- Panel ustawien ---
     static constexpr int kSettingCount = 2;     // 0 = tryb koloru, 1 = skala globalna

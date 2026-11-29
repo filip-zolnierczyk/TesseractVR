@@ -4,6 +4,12 @@ Stan na podstawie kodu: `Application::processInput()` ([src/Application.cpp](src
 
 Wszystkie obroty są ciągłe: kąt zmienia się o stałą wartość (`0.01` rad) w każdej klatce, dopóki klawisz/przycisk jest wciśnięty.
 
+## Ekran tytułowy
+
+Po uruchomieniu aplikacji widać ekran tytułowy z napisem TESSERACT VR, polem „PRESS TRIGGER TO START” i rozpiską sterowania. Start: dowolny spust kontrolera albo **Enter** na klawiaturze. Naciśnięcie służy tylko do startu i nie zmienia figury. Do tego czasu pozostałe sterowanie (w tym panel ustawień) jest zablokowane, działa tylko **Esc**.
+
+Teksty ekranu i rozpiski są w [shaders/hud.frag](shaders/hud.frag) (tablica `TS`); zmieniając sterowanie, trzeba też poprawić tę rozpiskę.
+
 ## Klawiatura (tryb desktop i VR)
 
 | Klawisz | Akcja |

@@ -68,6 +68,7 @@ public:
 
     // Panel ustawien (HUD): wlaczany/wylaczany z Application
     void setSettingsPanelVisible(bool visible) { settingsPanelVisible = visible; }
+    void setTitleScreenVisible(bool visible) { titleScreenVisible = visible; }
     void setRenderSettings(int colorMode, float globalScale, int selectedSetting) {
         settingsColorMode = static_cast<float>(colorMode);
         settingsGlobalScale = globalScale;
@@ -156,6 +157,7 @@ private:
     void createXrGraphicsPipeline();
 
     bool settingsPanelVisible = false;
+    bool titleScreenVisible = false;
     float settingsColorMode = 1.0f;
     float settingsGlobalScale = 1.0f;
     float settingsSelected = 0.0f;

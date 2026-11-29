@@ -80,6 +80,16 @@ void Application::processInput() {
     }
     for (int i = 0; i < 4; i++) menuKeyWasDown[i] = menuKeyDown[i];
 
+    if (titleScreen) {
+        // Start: dowolny spust albo Enter. Cala klatka jest "zjedzona", zeby spust nie zmienil figury.
+        bool enterIsPressed = glfwGetKey(window, GLFW_KEY_ENTER) == GLFW_PRESS;
+        if (leftTriggerPressed || rightTriggerPressed || (enterIsPressed && !enterWasPressed)) titleScreen = false;
+        enterWasPressed = enterIsPressed;
+        settingsOpen = false;
+        renderer.setSettingsPanelVisible(false);
+        renderer.setTitleScreenVisible(titleScreen);
+        return;
+    }
     if (settingsOpen) {
         // Gdy panel jest otwarty, sterowanie nie rusza figury ani nie zmienia figur
         if (rightTriggerPressed) modifyDir = 1;

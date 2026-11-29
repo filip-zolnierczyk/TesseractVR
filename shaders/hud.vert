@@ -21,11 +21,21 @@ void main() {
     vec2 size = vec2(res.x * 0.6, res.y * 0.08);
     vec2 origin = vec2((res.x - size.x) * 0.5, res.y - size.y - res.y * 0.02 - 2.0 * size.y);
 
-    // Panel ustawien (wierzcholki 6-11): biały prostokat 40% x 40% ekranu na srodku
-    isPanel = gl_VertexIndex >= 6 ? 1 : 0;
+    // Wierzcholki 0-5: pasek, 6-11: panel ustawien, 12-17: tlo ekranu tytulowego,
+    // 18-23: panel z tytulem, 24-29: panel z rozpiska sterowania
+    isPanel = gl_VertexIndex / 6;
     if (isPanel == 1) {
         size = vec2(res.x * 0.4, res.y * 0.4);
         origin = (res - size) * 0.5;
+    } else if (isPanel == 2) {
+        size = res;
+        origin = vec2(0.0);
+    } else if (isPanel == 3) {
+        size = vec2(res.x * 0.40, res.y * 0.50);
+        origin = vec2(res.x * 0.08, res.y * 0.25);
+    } else if (isPanel == 4) {
+        size = vec2(res.x * 0.42, res.y * 0.76);
+        origin = vec2(res.x * 0.50, res.y * 0.12);
     }
 
     const vec2 corners[6] = vec2[](
