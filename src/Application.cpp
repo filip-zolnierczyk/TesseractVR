@@ -80,10 +80,21 @@ void Application::processInput() {
     }
     for (int i = 0; i < 4; i++) menuKeyWasDown[i] = menuKeyDown[i];
 
+    // A/D: poprzednia/nastepna figura (odpowiednik lewego/prawego spustu, takze w trybie desktop)
+    bool aKeyDown = glfwGetKey(window, GLFW_KEY_A) == GLFW_PRESS;
+    bool dKeyDown = glfwGetKey(window, GLFW_KEY_D) == GLFW_PRESS;
+    int shapeDir = 0;
+    if (dKeyDown && !dKeyWasPressed) shapeDir = 1;
+    if (aKeyDown && !aKeyWasPressed) shapeDir = -1;
+    aKeyWasPressed = aKeyDown;
+    dKeyWasPressed = dKeyDown;
+    if (leftTriggerPressed) shapeDir = -1;
+    if (rightTriggerPressed) shapeDir = 1;
+
     if (titleScreen) {
-        // Start: dowolny spust albo Enter. Cala klatka jest "zjedzona", zeby spust nie zmienil figury.
+        // Start: dowolny spust, A/D albo Enter. Cala klatka jest "zjedzona", zeby start nie zmienil figury.
         bool enterIsPressed = glfwGetKey(window, GLFW_KEY_ENTER) == GLFW_PRESS;
-        if (leftTriggerPressed || rightTriggerPressed || (enterIsPressed && !enterWasPressed)) titleScreen = false;
+        if (shapeDir != 0 || (enterIsPressed && !enterWasPressed)) titleScreen = false;
         enterWasPressed = enterIsPressed;
         settingsOpen = false;
         renderer.setSettingsPanelVisible(false);
@@ -94,6 +105,7 @@ void Application::processInput() {
         // Gdy panel jest otwarty, sterowanie nie rusza figury ani nie zmienia figur
         if (rightTriggerPressed) modifyDir = 1;
         if (leftTriggerPressed) modifyDir = -1;
+        if (shapeDir != 0) modifyDir = shapeDir; // A/D dzialaja jak spusty
         selectedSetting = (selectedSetting + scrollDir + kSettingCount) % kSettingCount;
         if (modifyDir != 0) {
             if (selectedSetting == 0) colorMode = (colorMode + modifyDir + kColorModeCount) % kColorModeCount;
@@ -120,20 +132,20 @@ void Application::processInput() {
     if (glfwGetKey(window, GLFW_KEY_Q) == GLFW_PRESS) angleXZ -= rotSpeed;
     if (glfwGetKey(window, GLFW_KEY_E) == GLFW_PRESS) angleXZ += rotSpeed;
 
+    if (shapeDir != 0) {
+        currentShape = (currentShape + shapeDir + 7) % 7;
+        currentWOffset = 0.0f;
+        angleXY = 0.0f;
+        angleXZ = 0.0f;
+        angleXW = 0.0f;
+        angleYZ = 0.0f;
+        angleYW = 0.0f;
+        angleZW = 0.0f;
+    }
+
     // Oculus Touch: galki i przyciski pozostaja dostepne jako sterowanie pomocnicze.
     if (pad) {
         const auto& c = *pad;
-        if (leftTriggerPressed || rightTriggerPressed) {
-            currentShape = (currentShape + (rightTriggerPressed ? 1 : -1) + 7) % 7;
-            currentWOffset = 0.0f;
-            angleXY = 0.0f;
-            angleXZ = 0.0f;
-            angleXW = 0.0f;
-            angleYZ = 0.0f;
-            angleYW = 0.0f;
-            angleZW = 0.0f;
-        }
-
         if (c.a) angleXW += speed;
         if (c.b) angleYZ += speed;
         if (c.x) angleYW += speed;
